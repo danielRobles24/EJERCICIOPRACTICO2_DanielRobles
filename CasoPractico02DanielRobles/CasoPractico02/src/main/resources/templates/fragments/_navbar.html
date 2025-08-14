@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg navbar-dark brand-bg"
+     xmlns:th="http://www.thymeleaf.org"
+     xmlns:sec="https://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" th:href="@{/}">CineApp</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+            aria-controls="mainNav" aria-expanded="false" aria-label="Mostrar navegación">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/cartelera}">Cartelera</a></li>
+
+        <sec:authorize access="hasRole('ADMIN')">
+          <li class="nav-item"><a class="nav-link" th:href="@{/admin/peliculas}">Películas</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/admin/funciones}">Funciones</a></li>
+          <li class="nav-item"><a class="nav-link" th:href="@{/admin/usuarios}">Usuarios</a></li>
+        </sec:authorize>
+
+        <li class="nav-item"><a class="nav-link" th:href="@{/contacto}">Contacto</a></li>
+      </ul>
+
+      <ul class="navbar-nav ms-auto">
+        <sec:authorize access="isAuthenticated()">
+          <li class="nav-item"><a class="nav-link" th:href="@{/reservas/mias}">Mis reservas</a></li>
+          <li class="nav-item"><a class="btn btn-outline-light btn-sm ms-lg-2" th:href="@{/logout}">Salir</a></li>
+        </sec:authorize>
+        <sec:authorize access="!isAuthenticated()">
+          <li class="nav-item"><a class="btn btn-light btn-sm ms-lg-2" th:href="@{/login}">Entrar</a></li>
+        </sec:authorize>
+      </ul>
+    </div>
+  </div>
+</nav>

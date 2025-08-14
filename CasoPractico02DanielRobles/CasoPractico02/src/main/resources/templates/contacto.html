@@ -1,0 +1,37 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_header :: *}"></th:block>
+<th:block xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_navbar :: *}"></th:block>
+
+<div class="container py-4" xmlns:th="http://www.thymeleaf.org">
+  <div class="row justify-content-center">
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-header brand-bg text-white">Contacto</div>
+        <div class="card-body">
+          <div th:if="${ok}" class="alert alert-success" th:text="${ok}"></div>
+          <form th:action="@{/contacto}" th:object="${form}" method="post" class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Nombre</label>
+              <input class="form-control" th:field="*{nombre}">
+              <div class="text-danger" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <input class="form-control" th:field="*{email}">
+              <div class="text-danger" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+            </div>
+            <div class="col-12">
+              <label class="form-label">Mensaje</label>
+              <textarea class="form-control" rows="4" th:field="*{mensaje}"></textarea>
+              <div class="text-danger" th:if="${#fields.hasErrors('mensaje')}" th:errors="*{mensaje}"></div>
+            </div>
+            <div class="col-12">
+              <button class="btn btn-brand" type="submit">Enviar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<th:block xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_footer :: *}"></th:block>

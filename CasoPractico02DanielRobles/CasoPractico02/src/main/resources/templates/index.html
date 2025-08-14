@@ -1,0 +1,26 @@
+<th:block xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_header :: *}"></th:block>
+<th:block xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_navbar :: *}"></th:block>
+
+<div class="container py-4" xmlns:th="http://www.thymeleaf.org">
+  <div class="row g-4">
+    <div class="col-12 col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-header brand-bg text-white">Tráiler destacado</div>
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Tráiler" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="col-12 col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h2 class="h4 brand-text mb-3">Bienvenid@</h2>
+          <p>Disfruta nuestra cartelera actual.</p>
+          <a class="btn btn-brand" th:href="@{/cartelera}">Ver cartelera</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<th:block xmlns:th="http://www.thymeleaf.org" th:replace="~{fragments/_footer :: *}"></th:block>
